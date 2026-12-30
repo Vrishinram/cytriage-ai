@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D1F,50:1E3A8A,100:06B6D4&height=210&section=header&text=CyTriage%20AI&fontSize=52&fontColor=FFFFFF&fontAlignY=38&desc=Autonomous%20Telecom%20%26%20Network%20Incident%20Triage%20Assistant&descAlignY=58&descSize=16" width="100%" alt="CyTriage AI Banner"/>
+<img src="docs/banner.svg" width="100%" alt="CyTriage AI Banner"/>
 
 <p>
   <strong>An autonomous NOC/SOC incident triage engine featuring alert-storm deduplication, local FAISS RAG runbook retrieval with exact line citations, topological root-cause analysis, and automated Tier 3 escalation tickets.</strong>
@@ -135,6 +135,6 @@ cytriage-ai/
   <a href="https://portfolio-vrishinrams-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-00D4AA?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Portfolio"/></a>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D1F,50:1E3A8A,100:06B6D4&height=90&section=footer" width="100%" alt="Footer Wave"/>
+<img src="docs/footer.svg" width="100%" alt="Footer Wave"/>
 
 </div>

@@ -1,97 +1,140 @@
-TRACK_ID=PS6
-# CyTriage Network Assistant — Telecom Incident Triage
+<div align="center">
 
-> **Autonomous alert storm clustering, local FAISS RAG runbook triage, and topological root-cause analysis for NOC/SOC operations.**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D1F,50:1E3A8A,100:06B6D4&height=210&section=header&text=CyTriage%20AI&fontSize=52&fontColor=FFFFFF&fontAlignY=38&desc=Autonomous%20Telecom%20%26%20Network%20Incident%20Triage%20Assistant&descAlignY=58&descSize=16" width="100%" alt="CyTriage AI Banner"/>
 
-CyTriage Network Assistant is an enterprise-grade autonomous incident triage engine designed for telecom network operations centers (NOC) and security operation centers (SOC). During critical cascading network failures and alert storms, CyTriage Network Assistant suppresses noisy telemetry, groups alerts into root-cause clusters, retrieves authoritative standard operating procedures (SOPs) with exact cited line references, and synthesizes structured escalation tickets and post-mortem incident reports.
+<p>
+  <strong>An autonomous NOC/SOC incident triage engine featuring alert-storm deduplication, local FAISS RAG runbook retrieval with exact line citations, topological root-cause analysis, and automated Tier 3 escalation tickets.</strong>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/Next.js-14%20TypeScript-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/>
+  <img src="https://img.shields.io/badge/RAG-FAISS%20%2B%20Gemini-06B6D4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="FAISS and Gemini"/>
+</p>
+
+<p>
+  <a href="#-demo">Demo</a> &bull;
+  <a href="#-overview">Overview</a> &bull;
+  <a href="#-key-features">Features</a> &bull;
+  <a href="#-architecture">Architecture</a> &bull;
+  <a href="#-quick-start">Quick Start</a> &bull;
+  <a href="#-project-structure">Structure</a>
+</p>
+
+</div>
 
 ---
 
-## 🚀 Quick Start (Single Command)
+## 🎥 Demo
 
-CyTriage Network Assistant runs both backend and frontend together from a single Python command:
+<div align="center">
+  <img src="cytriage_demo_video.webp" alt="CyTriage Network Assistant Demo Walkthrough" width="100%"/>
+  <p>
+    <a href="cytriage_demo_video.mp4">Watch full 2-minute MP4 walkthrough</a> &bull;
+    <a href="nettriage_demo_video.mp4">Alternate MP4</a> &bull;
+    <a href="https://github.com/Vrishinram/cytriage-ai/raw/master/cytriage_demo_video.mp4">Direct Download</a>
+  </p>
+</div>
+
+---
+
+## 🎯 Overview
+
+**CyTriage Network Assistant** helps telecom NOC and SOC teams cut through cascading alert storms. It suppresses noisy maintenance telemetry, clusters correlated multi-vendor alerts into root-cause incidents, retrieves authoritative SOP runbooks with **exact line-range citations** (e.g., `RB-NET-BGP-001#L14-L35`), and synthesizes structured escalation tickets and post-mortem reports.
+
+> [!NOTE]
+> **Fail-safe offline fallback**: If `GEMINI_API_KEY` is omitted or offline, CyTriage automatically falls back to local vector indexing and deterministic triage — and escalates safely to a Tier 3 ticket whenever runbook confidence is below threshold.
+
+---
+
+## ✨ Key Features
+
+| Feature | Capability |
+| :--- | :--- |
+| **Alert-Storm Prefilter** | Fingerprint deduplication &amp; maintenance-window noise suppression (`prefilter.py`) |
+| **Multi-Vendor Demo Dataset** | 38 realistic alerts (`data/alerts_demo.json`) across Cisco IOS-XR, Arista EOS, Juniper Junos &amp; FreeRADIUS |
+| **Local FAISS RAG Runbooks** | Chunked SOP retrieval using `gemini-embedding-001` (or local embeddings) + FAISS/NumPy |
+| **Strict Evidence Citations** | Links every remediation step directly to an SOP runbook chunk &amp; line range |
+| **Single-Command Launch** | `python app.py` serves both FastAPI backend and committed Next.js static build on port `8000` |
+
+### Included Incident Classes &amp; Runbooks
+- **P1 Critical** — Core BGP Peering Link Flap &amp; Optical Signal Loss (`RB-NET-BGP-001.md`)
+- **P2 Major** — Aggregation Switch Stack Power Supply &amp; Thermal Fault (`RB-PWR-SW-002.md`)
+- **P3 Medium** — 802.1X / RADIUS Gateway Auth Storm &amp; Failover (`RB-SEC-AUTH-003.md`)
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    AL["38 Multi-Vendor Telecom Alerts"] --> PRE["Prefilter (Dedup & Noise Suppression)"]
+    PRE --> TRI["Triage Engine (Clustering & Topology)"]
+    RB["SOP Runbooks (data/runbooks/*.md)"] --> VS["Local FAISS / NumPy Vector Store"]
+    TRI <-->|"Strict Line Citations"| VS
+    TRI --> ESC["Post-Mortem & Tier 3 Escalation Ticket"]
+    ESC --> UI["Next.js Dashboard (localhost:8000)"]
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Backend** | Python, FastAPI, Uvicorn, Pydantic v2, NumPy, `faiss-cpu`, `google-genai` |
+| **Frontend** | Next.js 14, React 18, TypeScript, Tailwind CSS, `lucide-react` (static export in `frontend/dist/`) |
+
+---
+
+## 🚀 Quick Start
 
 ```bash
-# 1. Install dependencies
+# 1. Clone & install
+git clone https://github.com/Vrishinram/cytriage-ai.git
+cd cytriage-ai
 pip install -r requirements.txt
 
-# 2. (Optional) Set your Gemini API Key
-export GEMINI_API_KEY="your-gemini-api-key"
-# On Windows PowerShell: $env:GEMINI_API_KEY="your-gemini-api-key"
+# 2. (Optional) Set Gemini API Key
+# macOS/Linux: export GEMINI_API_KEY="your-gemini-api-key"
+# Windows PS:  $env:GEMINI_API_KEY="your-gemini-api-key"
 
-# 3. Start the application
+# 3. Start unified backend + frontend (http://localhost:8000)
 python app.py
 ```
 
-The unified application will immediately start serving at **`http://localhost:8000`**.
-
-> **Note:** If `GEMINI_API_KEY` is not provided or network is offline, CyTriage Network Assistant automatically and gracefully falls back to its built-in local vector indexing and deterministic inference pipeline without any crashes.
-
 ---
 
-## 🎥 Demo Video
+## 📁 Project Structure
 
-- **Video Walkthrough (2.0 Minutes):** [cytriage_demo_video.mp4](./cytriage_demo_video.mp4) (also accessible as [nettriage_demo_video.mp4](./nettriage_demo_video.mp4))
-- **Direct Video Stream / Download:** [Raw MP4 Video](https://github.com/Vrishinram/nettriage-ai/raw/master/cytriage_demo_video.mp4)
-- **Embedded Visual Demo:**
-
-![CyTriage Network Assistant Demo Walkthrough](./cytriage_demo_video.webp)
-
-*(Showcasing normal triage flow with citation retrieval and difficult cascading multi-tier incident handling)*
-
----
-
-## 📁 Repository Structure
-
-```
-.
-├── app.py                     # Root entry point: launches backend + static frontend on port 8000
-├── requirements.txt           # Python dependencies (FastAPI, Uvicorn, NumPy, FAISS, google-genai)
-├── README.md                  # Project overview & submission documentation
-├── backend/                   # Python backend engine
-│   ├── app/
-│   │   ├── main.py            # FastAPI application with static mount and API router
-│   │   ├── config.py          # Environment settings and paths
-│   │   ├── api/
-│   │   │   └── endpoints.py   # REST API endpoints (/api/v1/incidents, /api/v1/runbooks, etc.)
-│   │   ├── models/
-│   │   │   └── schemas.py     # Pydantic schemas (Incidents, Alerts, Evidence, Escalation)
-│   │   └── services/
-│   │       ├── prefilter.py   # Deduplication & maintenance-window noise suppression
-│   │       ├── triage_engine.py # Deterministic + LLM clustering, topology builder, post-mortems
-│   │       ├── vector_store.py  # Local FAISS / NumPy vector store & gemini-embedding-001 integration
-│   │       └── escalation.py   # Structured Tier 3 escalation ticket generator
+```text
+cytriage-ai/
+├── app.py                     # Root launcher (FastAPI + static frontend on :8000)
+├── backend/app/
+│   ├── api/endpoints.py       # /api/v1/incidents, /api/v1/runbooks, etc.
+│   ├── models/schemas.py      # Pydantic domain schemas
+│   └── services/              # prefilter, triage_engine, vector_store, escalation
 ├── data/
-│   ├── alerts_demo.json       # 38 realistic telecom network alerts across 3 incident storms
-│   └── runbooks/              # Authority SOP Runbooks
-│       ├── RB-NET-BGP-001.md  # Core BGP Peering Link & Route Flap Recovery
-│       ├── RB-PWR-SW-002.md   # Switch Stack Power Supply & Chassis Thermal Fault
-│       └── RB-SEC-RAD-003.md  # RADIUS / 802.1X Authentication Storm Mitigation
-└── frontend/
-    └── dist/                  # Committed production build files served directly by app.py
+│   ├── alerts_demo.json       # 38 multi-vendor telecom alerts
+│   └── runbooks/              # RB-NET-BGP-001, RB-PWR-SW-002, RB-SEC-AUTH-003
+├── frontend/                  # Next.js 14 dashboard + committed dist/ build
+├── cytriage_demo_video.*      # Demo walkthrough (MP4 & WebP)
+└── requirements.txt
 ```
 
 ---
 
-## 🧠 What Data & Documents Were Generated
+<div align="center">
 
-1. **`data/alerts_demo.json`**:
-   - **38 Realistic Multi-Vendor Alerts** representing Cisco IOS-XR, Arista EOS, Juniper Junos, and FreeRADIUS devices.
-   - Covers 3 distinct cascading operational incident classes:
-     - **Incident 1 (P1 Critical):** BGP Peering Link Flap & Optical Signal Loss (`core-rtr-01`, `core-rtr-02`).
-     - **Incident 2 (P2 Major):** Aggregation Switch Stack Power Supply Failure & Chassis Thermal Hazard (`agg-sw-04`, `access-sw-12`).
-     - **Incident 3 (P3 Medium):** 802.1X / RADIUS Gateway Authentication Storm & Dead-Server Failover (`edge-gw-01`, `auth-rad-01`).
-   - Contains high-frequency duplicate alerts (compressed by fingerprint deduplication) and maintenance-window / polling routine alerts (classified and suppressed as noise).
+<p><strong>Built with 📡 by Vrishin Ram K</strong></p>
 
-2. **`data/runbooks/*.md`**:
-   - Industry-standard SOP runbooks divided into granular sections (`Overview`, `Diagnostic Commands`, `Remediation Procedures`, `Escalation Path`).
-   - Runbooks are parsed into section chunks, embedded using `gemini-embedding-001` (or local semantic embeddings), and indexed in local FAISS / NumPy vector space for RAG retrieval.
+<p>
+  <a href="https://github.com/Vrishinram"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://linkedin.com/in/vrishin-ram-k"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://portfolio-vrishinrams-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-00D4AA?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Portfolio"/></a>
+</p>
 
----
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D1F,50:1E3A8A,100:06B6D4&height=90&section=footer" width="100%" alt="Footer Wave"/>
 
-## 🛠 Sound Engineering & Design Principles
-
-- **Single External Dependency:** Only Google Gemini API (`gemini-embedding-001` & Gemini 2.0 / 1.5) is used for external GenAI. No external vector databases, no 3rd-party SaaS or hidden endpoints.
-- **Strict Evidence Citation:** Every recommendation links directly to an authoritative runbook chunk and line range (e.g. `RB-NET-BGP-001#L14-L35`). CyTriage refuses to hallucinate remediation steps when runbook confidence is insufficient.
-- **Fail-Safe Fallback:** If the vector similarity score is below the threshold or the model is offline, the system safely triggers an **Automated Tier 3 Escalation Ticket** with timeline events and unverified parameters instead of hallucinating.
-- **Ultra-Fast Startup:** Starts under 5 seconds with all runbooks pre-indexed and ready on port 8000.
+</div>
